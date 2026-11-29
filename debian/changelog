@@ -3,6 +3,7 @@ openmediavault-resetperms (8.0.3) stable; urgency=low
   * Do not follow symbolic links when resetting ownership, permissions
     and ACLs. Thanks to Hasnain Naeem and Ryan Henry (University of Calgary)
     for the report.
+  * Escape path and validate mode before running omv-resetperms
 
  -- OpenMediaVault Plugin Developers <plugins@omv-extras.org>  Sun, 29 Nov 2026 15:50:50 +0000
 
