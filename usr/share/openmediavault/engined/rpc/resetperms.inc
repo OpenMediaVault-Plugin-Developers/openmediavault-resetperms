@@ -38,10 +38,15 @@ class OMVRpcServiceResetPerms extends \OMV\Rpc\ServiceAbstract
     {
         // Validate the RPC caller context.
         $this->validateMethodContext($context, ["role" => OMV_ROLE_ADMINISTRATOR]);
+        $mode = strval($params['mode']);
+        if (!in_array($mode, ['700', '750', '770', '755', '775', '777'], true)) {
+            throw new \InvalidArgumentException(sprintf(
+                "Invalid permissions mode: %s", $mode));
+        }
         $cmdArgs = [];
         $cmdArgs[] = 'omv-resetperms';
-        $cmdArgs[] = sprintf('"%s"', $params['path']);
-        $cmdArgs[] = $params['mode'];
+        $cmdArgs[] = escapeshellarg($params['path']);
+        $cmdArgs[] = $mode;
         $cmdArgs[] = intval($params['clearacl']);
         $cmd = new \OMV\System\Process($cmdArgs);
         $cmd->execute($output, $exitStatus);
