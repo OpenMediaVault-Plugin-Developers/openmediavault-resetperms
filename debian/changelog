@@ -1,3 +1,11 @@
+openmediavault-resetperms (8.0.3) stable; urgency=low
+
+  * Do not follow symbolic links when resetting ownership, permissions
+    and ACLs. Thanks to Hasnain Naeem and Ryan Henry (University of Calgary)
+    for the report.
+
+ -- OpenMediaVault Plugin Developers <plugins@omv-extras.org>  Sun, 29 Nov 2026 15:50:50 +0000
+
 openmediavault-resetperms (8.0.2) stable; urgency=low
 
   * Speed up shared folder datatable population

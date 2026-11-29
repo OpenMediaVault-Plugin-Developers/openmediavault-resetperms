@@ -68,23 +68,23 @@ _log "user group :: ${usergrp}"
 # Clear ACLs
 if [ "${clearacl}" = "1" ]; then
   _log "Clearing ACLs ..."
-  setfacl -Rb "${path}"
+  setfacl -PRb "${path}"
   _log "ACLs cleared."
 fi
 
 # Ownership: only touch items not already root:usergrp
 _log "Changing owner to root:${usergrp} ..."
-find "${path}" \( ! -user root -o ! -group "${usergrp}" \) -exec chown root:"${usergrp}" {} +
+find -P "${path}" \( ! -user root -o ! -group "${usergrp}" \) -execdir chown -h root:"${usergrp}" {} +
 _log "Ownership reset."
 
 # Directory perms: only touch directories whose mode differs (exact match)
 _log "Change directory permissions to ${dirperms} ..."
-find "${path}" -type d ! -perm "${dirperms}" -exec chmod "${dirperms}" {} +
+find -P "${path}" -type d ! -perm "${dirperms}" -execdir chmod -h "${dirperms}" {} +
 _log "Directory permissions reset."
 
 # File perms: only touch files whose mode differs (exact match)
 _log "Change file permissions to ${fileperms} ..."
-find "${path}" -type f ! -perm "${fileperms}" -exec chmod "${fileperms}" {} +
+find -P "${path}" -type f ! -perm "${fileperms}" -execdir chmod -h "${fileperms}" {} +
 _log "File permissions reset."
 
 _log "Reset complete."
