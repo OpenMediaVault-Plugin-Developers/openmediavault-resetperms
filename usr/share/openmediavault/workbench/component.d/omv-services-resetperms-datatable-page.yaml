@@ -27,6 +27,7 @@ data:
         sortable: true
       - name: _("In use by")
         prop: inuse
+        cellTemplateName: html
         flexGrow: 1
       - name: _("Path")
         prop: path
